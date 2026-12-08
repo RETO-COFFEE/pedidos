@@ -199,12 +199,13 @@ var CAT = [
  {id:"especias", t:"Especias", g:[{s:"", p:[
    ["Pimienta negra","und"],["Paprika","sobre"],["Orégano","sobre"],["Ajo en polvo","sobre"],["Canela en polvo","und"],["Canela en astillas","und"]]}]}
 ];
-/* Caja y barra empieza por lo suyo; cocina por la comida. */
+/* Tres secciones. Cada una recorre solo lo suyo; el buscador encuentra todo. */
 var ORDEN = {
-  cocina: ["quesos","masas","panes","carnes","fruver","fritos","barra","bebidas","empaques","aseo","despensa","salsas","especias"],
-  caja:   ["barra","bebidas","empaques","aseo","quesos","masas","panes","carnes","fruver","fritos","despensa","salsas","especias"]
+  cocina: ["quesos","masas","panes","carnes","fruver","fritos","despensa","salsas","especias"],
+  caja:   ["barra","bebidas","empaques","aseo"],
+  todo:   ["quesos","masas","panes","carnes","fruver","fritos","barra","bebidas","empaques","aseo","despensa","salsas","especias"]
 };
-var ROL = { cocina:"Cocina", caja:"Caja y barra" };
+var ROL = { cocina:"Cocina", caja:"Caja y barra", todo:"Cocina, caja y barra" };
 
 var IC = {
   check:'<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -232,7 +233,8 @@ var bor = lee(K.bor, null);
 function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function catDe(id){ for (var i=0;i<CAT.length;i++) if (CAT[i].id===id) return CAT[i]; }
-function pasos(){ return ORDEN[S.rol || "cocina"]; }
+function pasos(){ return ORDEN[S.rol] || ORDEN.cocina; }
+function todas(){ var p = pasos(); return p.concat(ORDEN.todo.filter(function(x){ return p.indexOf(x) < 0; })); }
 function gruposDe(c){
   var g = c.g.map(function(x){ return { s:x.s, p:x.p.slice() }; });
   var e = EXT[c.id] || [];
@@ -259,7 +261,7 @@ function fechaL(d){
 /* ---------- Pedido → mensaje ---------- */
 function armarItems(){
   var out = [];
-  pasos().forEach(function(cid){
+  todas().forEach(function(cid){
     var c = catDe(cid);
     gruposDe(c).forEach(function(g){
       g.p.forEach(function(p){
@@ -348,11 +350,12 @@ function vInicio(){
   var s = '<div class="entra"><div class="marca"><small>RETO</small><h1>Pedidos del día</h1><p>' + DL[h.getDay()] + " " + h.getDate() + " de " + MS[h.getMonth()] + '. Marca lo que hace falta y envíalo.</p></div>';
   if (bor && bor.sel && Object.keys(bor.sel).length){
     var n = Object.keys(bor.sel).length;
-    s += '<div class="preg">Pedido sin terminar</div><button class="rol seguir" data-a="seguir"><span class="n">' + n + '</span><span><b>Seguir donde ibas</b><span>' + ROL[bor.rol] + " · " + n + (n===1?" producto marcado":" productos marcados") + '</span></span>' + IC.der + '</button>';
+    s += '<div class="preg">Pedido sin terminar</div><button class="rol seguir" data-a="seguir"><span class="n">' + n + '</span><span><b>Seguir donde ibas</b><span>' + (ROL[bor.rol] || ROL.todo) + " · " + n + (n===1?" producto marcado":" productos marcados") + '</span></span>' + IC.der + '</button>';
   }
   s += '<div class="preg">¿Quién hace el pedido?</div>';
   s += '<button class="rol" data-a="rol" data-r="cocina"><span class="n">1</span><span><b>Cocina</b><span>Quesos, masas, panes, carnes…</span></span>' + IC.der + '</button>';
   s += '<button class="rol" data-a="rol" data-r="caja"><span class="n">2</span><span><b>Caja y barra</b><span>Café, bebidas, vasos, limpieza…</span></span>' + IC.der + '</button>';
+  s += '<button class="rol" data-a="rol" data-r="todo"><span class="n">3</span><span><b>Pedido completo</b><span>Todo el local, de principio a fin</span></span>' + IC.der + '</button>';
   s += '<div class="preg">Lo que ya se pidió</div><button class="sec" data-a="historial">' + IC.reloj + '<span>Historial <em>· ' + (hoy ? hoy + (hoy===1?" pedido hoy":" pedidos hoy") : "nada hoy todavía") + '</em></span>' + IC.der + '</button></div>';
   return s;
 }
@@ -375,7 +378,7 @@ function cuerpoPaso(){
     /* primero por nombre del producto; si no sale nada, por nombre de la categoría */
     [false, true].forEach(function(conCat){
       if (hay) return;
-      pasos().forEach(function(cid){
+      todas().forEach(function(cid){
         var cc = catDe(cid), fs = [];
         gruposDe(cc).forEach(function(g){ g.p.forEach(function(p){
           var t = norm(conCat ? p[0] + " " + cc.t + " " + g.s : p[0]);
@@ -488,7 +491,7 @@ document.addEventListener("click", function(e){
   var b = e.target.closest("[data-a]"); if (!b || b.tagName === "FORM" || b.tagName === "INPUT" || b.tagName === "SELECT") return;
   var a = b.dataset.a, f, id, p;
   if (a === "rol"){ S.rol = b.dataset.r; S.paso = 0; S.sel = {}; S.nota = ""; S.urg = false; ir("paso"); }
-  else if (a === "seguir"){ S.rol = bor.rol; S.paso = Math.min(bor.paso||0, pasos().length-1); S.sel = bor.sel||{}; S.nota = bor.nota||""; S.urg = !!bor.urg; ir("paso"); }
+  else if (a === "seguir"){ S.rol = ORDEN[bor.rol] ? bor.rol : "todo"; S.paso = Math.min(bor.paso||0, pasos().length-1); S.sel = bor.sel||{}; S.nota = bor.nota||""; S.urg = !!bor.urg; ir("paso"); }
   else if (a === "inicio"){ bor = lee(K.bor, null); ir("inicio"); }
   else if (a === "historial"){ ir("historial"); bajar().then(function(){ if (S.vista==="historial") pinta(); }); }
   else if (a === "marca"){
