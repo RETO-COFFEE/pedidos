@@ -71,6 +71,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .cant input{width:52px;height:44px;border:0;background:none;text-align:center;font-weight:700;font-size:18px;outline:0;-moz-appearance:textfield}
 .cant input::-webkit-outer-spin-button,.cant input::-webkit-inner-spin-button{-webkit-appearance:none}
 .cant span{padding-right:12px;color:var(--gris);font-size:14px}
+.uni{height:44px;border-radius:12px;border:1px solid var(--arena);background:#fff;padding:0 10px;font-weight:700;font-size:16px;color:var(--vino);outline:0}
 .chip{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--arena);background:#fff;font-size:15px;font-weight:600;color:var(--cafe)}
 .chip.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .otro{display:flex;gap:8px;margin-top:14px}
@@ -254,14 +255,14 @@ function armarItems(){
     gruposDe(c).forEach(function(g){
       g.p.forEach(function(p){
         var s = S.sel[idP(c, p[0])];
-        if (s) out.push({ c:c.t, n:p[0], u:p[1], q:s.q || "", a:!!s.a });
+        if (s) out.push({ c:c.t, n:p[0], u:s.u || p[1], q:s.q || "", a:!!s.a });
       });
     });
   });
   return out;
 }
 function plural(u, q){
-  if (+q === 1 || u==="kg" || u==="L" || u==="und" || u==="paq") return u;
+  if (+q === 1 || u==="kg" || u==="L" || u==="und" || u==="paq" || u==="lb" || u==="g") return u;
   return ({cubeta:"cubetas",bolsa:"bolsas",caja:"cajas",rollo:"rollos",atado:"atados",sobre:"sobres","galón":"galones"})[u] || u;
 }
 function mensaje(p){
@@ -347,11 +348,14 @@ function vInicio(){
   return s;
 }
 
+var UNI = [["und","Unidades"],["kg","Kilos"],["lb","Libras"],["g","Gramos"],["L","Litros"],["paq","Paquetes"],["caja","Cajas"],["bolsa","Bolsas"],["cubeta","Cubetas"],["atado","Atados"],["rollo","Rollos"],["sobre","Sobres"],["galón","Galones"]];
+function opcU(u){ return UNI.map(function(x){ return '<option value="' + x[0] + '"' + (x[0]===u ? " selected" : "") + '>' + x[1] + '</option>'; }).join(""); }
 function filaP(c, p, extra){
   var id = idP(c, p[0]), s = S.sel[id];
   return '<div class="it' + (s?" si":"") + '" data-id="' + esc(id) + '" data-u="' + esc(p[1]) + '">' +
-    '<button class="toca" data-a="marca"><span class="chk">' + IC.check + '</span><span class="nom">' + esc(p[0]) + '</span><span class="un">' + esc(p[1]) + '</span></button>' +
-    '<div class="det"><div class="cant"><button data-a="menos" aria-label="Menos">' + IC.menos + '</button><input type="number" inputmode="decimal" min="0" step="any" placeholder="¿?" value="' + esc(s && s.q || "") + '" data-a="cant" aria-label="Cantidad"><button data-a="mas" aria-label="Más">' + IC.mas + '</button><span>' + esc(p[1]) + '</span></div>' +
+    '<button class="toca" data-a="marca"><span class="chk">' + IC.check + '</span><span class="nom">' + esc(p[0]) + '</span></button>' +
+    '<div class="det"><div class="cant"><button data-a="menos" aria-label="Menos">' + IC.menos + '</button><input type="number" inputmode="decimal" min="0" step="any" placeholder="¿?" value="' + esc(s && s.q || "") + '" data-a="cant" aria-label="Cantidad"><button data-a="mas" aria-label="Más">' + IC.mas + '</button></div>' +
+    '<select class="uni" data-a="uni" aria-label="Medida">' + opcU(s && s.u || p[1]) + '</select>' +
     '<button class="chip' + (s && s.a ? " on":"") + '" data-a="acabo">Se acabó</button></div></div>';
 }
 function vPaso(){
@@ -435,7 +439,7 @@ function refrescaPie(){
 }
 
 document.addEventListener("click", function(e){
-  var b = e.target.closest("[data-a]"); if (!b || b.tagName === "FORM" || b.tagName === "INPUT") return;
+  var b = e.target.closest("[data-a]"); if (!b || b.tagName === "FORM" || b.tagName === "INPUT" || b.tagName === "SELECT") return;
   var a = b.dataset.a, f, id, p;
   if (a === "rol"){ S.rol = b.dataset.r; S.paso = 0; S.sel = {}; S.nota = ""; S.urg = false; ir("paso"); }
   else if (a === "seguir"){ S.rol = bor.rol; S.paso = Math.min(bor.paso||0, pasos().length-1); S.sel = bor.sel||{}; S.nota = bor.nota||""; S.urg = !!bor.urg; ir("paso"); }
@@ -443,7 +447,7 @@ document.addEventListener("click", function(e){
   else if (a === "historial"){ ir("historial"); bajar().then(function(){ if (S.vista==="historial") pinta(); }); }
   else if (a === "marca"){
     f = filaDe(b); id = f.dataset.id;
-    if (S.sel[id]){ delete S.sel[id]; f.classList.remove("si"); f.querySelector("input").value = ""; f.querySelector(".chip").classList.remove("on"); }
+    if (S.sel[id]){ delete S.sel[id]; f.classList.remove("si"); f.querySelector("input").value = ""; f.querySelector(".chip").classList.remove("on"); f.querySelector("select").value = f.dataset.u; }
     else { S.sel[id] = { q:"", a:false }; f.classList.add("si"); if (navigator.vibrate) navigator.vibrate(12); }
     guardaBor(); refrescaPie();
   }
@@ -476,7 +480,8 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("input", function(e){
   var t = e.target;
-  if (t.dataset.a === "cant"){ var f = filaDe(t); if (S.sel[f.dataset.id]){ S.sel[f.dataset.id].q = t.value.replace(",", "."); guardaBor(); } }
+  if (t.dataset.a === "uni"){ var fu = filaDe(t); if (S.sel[fu.dataset.id]){ S.sel[fu.dataset.id].u = t.value; guardaBor(); } }
+  else if (t.dataset.a === "cant"){ var f = filaDe(t); if (S.sel[f.dataset.id]){ S.sel[f.dataset.id].q = t.value.replace(",", "."); guardaBor(); } }
   else if (t.id === "nota"){ S.nota = t.value; guardaBor(); }
 });
 document.addEventListener("submit", function(e){
