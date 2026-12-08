@@ -164,7 +164,7 @@ var BASE = { url: "", llave: "" };  // se llena al conectar la base en vivo
 var CAT = [
  {id:"quesos", t:"Quesos y lácteos", g:[{s:"", p:[
    ["Queso costeño","kg"],["Queso cheddar","kg"],["Queso holandés","kg"],["Queso crema","und"],["Queso parmesano","kg"],
-   ["Huevos","cubeta"],["Leche entera","L"],["Leche deslactosada","L"],["Crema de leche","L"],["Mantequilla sin sal","und"],["Suero costeño","und"],["Yogurt griego","und"]]}]},
+   ["Huevos","cubeta"],["Leche entera","L"],["Leche deslactosada","L"],["Crema de leche","L"],["Mantequilla sin sal","und"],["Aceite en spray de mantequilla","und"],["Suero costeño","und"],["Yogurt griego","und"]]}]},
  {id:"masas", t:"Masas, arepas y harinas", g:[{s:"", p:[
    ["Arepas","und"],["Masa de maíz blanca","kg"],["Masa de maíz amarilla","kg"],["Almidón agrio","kg"],["Harina de trigo","kg"],["Harina Pan amarilla","kg"],["Mezcla de pancake","und"]]}]},
  {id:"panes", t:"Panes", g:[{s:"", p:[
@@ -202,10 +202,11 @@ var CAT = [
 /* Tres secciones. Cada una recorre solo lo suyo; el buscador encuentra todo. */
 var ORDEN = {
   cocina: ["quesos","masas","panes","carnes","fruver","fritos","despensa","salsas","especias"],
-  caja:   ["barra","bebidas","empaques","aseo"],
+  caja:   ["barra","bebidas","empaques"],
+  limpieza: ["aseo"],
   todo:   ["quesos","masas","panes","carnes","fruver","fritos","barra","bebidas","empaques","aseo","despensa","salsas","especias"]
 };
-var ROL = { cocina:"Cocina", caja:"Caja y barra", todo:"Cocina, caja y barra" };
+var ROL = { cocina:"Cocina", caja:"Caja y barra", limpieza:"Limpieza", todo:"Cocina, caja y barra" };
 
 var IC = {
   check:'<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -352,10 +353,10 @@ function vInicio(){
     var n = Object.keys(bor.sel).length;
     s += '<div class="preg">Pedido sin terminar</div><button class="rol seguir" data-a="seguir"><span class="n">' + n + '</span><span><b>Seguir donde ibas</b><span>' + (ROL[bor.rol] || ROL.todo) + " · " + n + (n===1?" producto marcado":" productos marcados") + '</span></span>' + IC.der + '</button>';
   }
-  s += '<div class="preg">¿Quién hace el pedido?</div>';
+  s += '<div class="preg">¿De qué es el pedido?</div>';
   s += '<button class="rol" data-a="rol" data-r="cocina"><span class="n">1</span><span><b>Cocina</b><span>Quesos, masas, panes, carnes…</span></span>' + IC.der + '</button>';
-  s += '<button class="rol" data-a="rol" data-r="caja"><span class="n">2</span><span><b>Caja y barra</b><span>Café, bebidas, vasos, limpieza…</span></span>' + IC.der + '</button>';
-  s += '<button class="rol" data-a="rol" data-r="todo"><span class="n">3</span><span><b>Pedido completo</b><span>Todo el local, de principio a fin</span></span>' + IC.der + '</button>';
+  s += '<button class="rol" data-a="rol" data-r="caja"><span class="n">2</span><span><b>Caja y barra</b><span>Café, bebidas, vasos, empaques…</span></span>' + IC.der + '</button>';
+  s += '<button class="rol" data-a="rol" data-r="limpieza"><span class="n">3</span><span><b>Limpieza</b><span>Jabones, cloro, trapos, guantes…</span></span>' + IC.der + '</button>';
   s += '<div class="preg">Lo que ya se pidió</div><button class="sec" data-a="historial">' + IC.reloj + '<span>Historial <em>· ' + (hoy ? hoy + (hoy===1?" pedido hoy":" pedidos hoy") : "nada hoy todavía") + '</em></span>' + IC.der + '</button></div>';
   return s;
 }
