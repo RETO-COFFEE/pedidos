@@ -39,6 +39,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .busca input::-webkit-search-cancel-button{display:none}
 .busca button{width:34px;height:34px;display:grid;place-items:center;color:var(--gris)}
 .busca button[hidden]{display:none}
+.saltos{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.saltos::-webkit-scrollbar{display:none}
+.saltos[hidden]{display:none}
+.saltos button{flex:none;height:38px;padding:0 14px;border-radius:19px;background:#fff;font-size:15px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.saltos button:active{background:var(--crema)}
+h2.cat{margin:26px 4px 10px;font-size:22px;font-weight:800;letter-spacing:-.02em;scroll-margin-top:190px}
+h2.cat + .sub{margin-top:0}
+.bot.wa em{font-style:normal;background:#fff;color:#128C4B;border-radius:13px;min-width:26px;height:26px;padding:0 8px;display:inline-grid;place-items:center;font-size:15px;font-weight:800}
+.bot.wa[disabled]{background:#C7C7CC;color:#fff;opacity:1}
+.bot[hidden]{display:none}
+@media(max-width:400px){.pie .bot{font-size:16px;padding:0 12px}}
 /* inicio */
 .marca{padding:calc(28px + env(safe-area-inset-top)) 0 6px}
 .marca small{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--vino)}
@@ -162,27 +173,27 @@ var BASE = { url: "", llave: "" };  // se llena al conectar la base en vivo
 
 /* ---------- Catálogo, en orden de rotación (lo que más rápido se va, primero) ---------- */
 var CAT = [
- {id:"quesos", t:"Quesos y lácteos", g:[{s:"", p:[
+ {id:"quesos", t:"Quesos y lácteos", c:"Quesos", g:[{s:"", p:[
    ["Queso costeño","kg"],["Queso cheddar","kg"],["Queso holandés","kg"],["Queso crema","und"],["Queso parmesano","kg"],
    ["Huevos","cubeta"],["Leche entera","L"],["Leche deslactosada","L"],["Crema de leche","L"],["Mantequilla sin sal","und"],["Aceite en spray de mantequilla","und"],["Suero costeño","und"],["Yogurt griego","und"]]}]},
- {id:"masas", t:"Masas, arepas y harinas", g:[{s:"", p:[
+ {id:"masas", t:"Masas, arepas y harinas", c:"Masas", g:[{s:"", p:[
    ["Arepas","und"],["Masa de maíz blanca","kg"],["Masa de maíz amarilla","kg"],["Almidón agrio","kg"],["Harina de trigo","kg"],["Harina Pan amarilla","kg"],["Mezcla de pancake","und"]]}]},
  {id:"panes", t:"Panes", g:[{s:"", p:[
    ["Pan ciabatta","und"],["Pan de hamburguesa","und"],["Pan molde brioche","und"],["Pan molde","und"],["Pan de maíz","und"],["Pan de bono","und"],["Pan de queso dulce","und"],["Mini croissant","und"],["Cascarita de chocolate","und"]]}]},
- {id:"carnes", t:"Carnes y embutidos", g:[
+ {id:"carnes", t:"Carnes y embutidos", c:"Carnes", g:[
    {s:"Carnes", p:[["Pechuga de pollo","kg"],["Carne de hamburguesa (angus)","kg"],["Lomo fino de res","kg"],["Tocineta","kg"]]},
    {s:"Embutidos", p:[["Jamón ahumado","und"],["Chorizo santarrosano","und"],["Salchicha ranchera","paq"]]}]},
- {id:"fruver", t:"Verduras y frutas", g:[
+ {id:"fruver", t:"Verduras y frutas", c:"Verduras", g:[
    {s:"Verduras", p:[["Aguacate","kg"],["Tomate chonto","kg"],["Cebolla blanca","kg"],["Cebolla roja","kg"],["Cebolla larga","kg"],["Cebollín chino","kg"],["Pimentón rojo","kg"],["Champiñón","kg"],["Espinaca","kg"],["Ajo","kg"],["Ají rocoto","kg"]]},
    {s:"Frutas", p:[["Limón","kg"],["Banano","kg"],["Fresa","kg"],["Mango","kg"],["Mora","kg"],["Arándanos","kg"],["Papaya","kg"],["Piña","kg"],["Sandía","kg"],["Naranja","kg"],["Granadilla","kg"],["Kiwi","kg"]]},
    {s:"Hierbas", p:[["Cilantro","atado"],["Perejil crespo","atado"],["Hierbabuena","atado"],["Flor de Jamaica seca","kg"]]}]},
- {id:"fritos", t:"Congelados y fritos", g:[{s:"", p:[
+ {id:"fritos", t:"Congelados y fritos", c:"Fritos", g:[{s:"", p:[
    ["Papa francesa","paq"],["Deditos de queso","und"],["Empanada de maíz y carne","und"],["Carimañola de queso","und"],["Papa rellena","und"],["Maíz","und"],["Fresa congelada","kg"],["Mora congelada","kg"]]}]},
- {id:"barra", t:"Café y barra", g:[
+ {id:"barra", t:"Café y barra", c:"Café", g:[
    {s:"Café y leches", p:[["Café en grano","bolsa"],["Leche de almendras","L"],["Leche condensada","und"],["Chocolate Corona","und"],["Hielo","bolsa"]]},
    {s:"Sabores", p:[["Pulpa de maracuyá","und"],["Pulpa de corozo","und"],["Pulpa de mango","und"],["Siropes y saborizantes","und"],["Esencia de vainilla","und"],["Té y aromáticas","caja"]]}]},
  {id:"bebidas", t:"Bebidas", g:[{s:"", p:[["Agua","und"],["Coca-Cola","und"],["Gaseosas","und"],["Jugo de naranja","und"]]}]},
- {id:"empaques", t:"Desechables y empaques", g:[{s:"", p:[
+ {id:"empaques", t:"Desechables y empaques", c:"Desechables", g:[{s:"", p:[
    ["Vasos para café caliente","paq"],["Vasos 7 oz","rollo"],["Tapas para vaso","paq"],["Pitillos","paq"],["Servilletas","paq"],["Portacomida de hamburguesa","paq"],["Bolsas de papel para domicilio","paq"],["Cubiertos desechables","paq"],["Papel film o aluminio","rollo"]]}]},
  {id:"aseo", t:"Limpieza y aseo", g:[
    {s:"Jabones", p:[["Jabón líquido","und"],["Jabón lavaloza","und"],["Jabón de manos","und"]]},
@@ -192,19 +203,20 @@ var CAT = [
  {id:"despensa", t:"Despensa", g:[
    {s:"Aceites", p:[["Aceite vegetal","L"],["Aceite de oliva","L"],["Aceite de trufa","und"]]},
    {s:"Azúcar, sal y granos", p:[["Azúcar blanca","kg"],["Azúcar glass","kg"],["Sal","kg"],["Miel de abejas","und"],["Avena en hojuelas","kg"],["Granola","kg"]]}]},
- {id:"salsas", t:"Salsas y aderezos", g:[
+ {id:"salsas", t:"Salsas y aderezos", c:"Salsas", g:[
    {s:"Mayonesas", p:[["Mayonesa japonesa","und"],["Mayonesa regular","galón"],["Mayonesa chipotle","und"]]},
    {s:"Salsas", p:[["Salsa teriyaki","und"],["Salsa de tomate","und"],["Salsa inglesa","und"],["Picante","und"],["Vinagre blanco","und"]]},
    {s:"Preparaciones de la casa", p:[["Ahogao de chorizo","und"],["Base miel de Jamaica","und"],["Pimentón tatemado","und"]]}]},
  {id:"especias", t:"Especias", g:[{s:"", p:[
    ["Pimienta negra","und"],["Paprika","sobre"],["Orégano","sobre"],["Ajo en polvo","sobre"],["Canela en polvo","und"],["Canela en astillas","und"]]}]}
+ ,{id:"otros", t:"Otros", g:[{s:"", p:[]}]}
 ];
 /* Tres secciones. Cada una recorre solo lo suyo; el buscador encuentra todo. */
 var ORDEN = {
-  cocina: ["quesos","masas","panes","carnes","fruver","fritos","despensa","salsas","especias"],
-  caja:   ["barra","bebidas","empaques"],
-  limpieza: ["aseo"],
-  todo:   ["quesos","masas","panes","carnes","fruver","fritos","barra","bebidas","empaques","aseo","despensa","salsas","especias"]
+  cocina: ["quesos","masas","panes","carnes","fruver","fritos","despensa","salsas","especias","otros"],
+  caja:   ["barra","bebidas","empaques","otros"],
+  limpieza: ["aseo","otros"],
+  todo:   ["quesos","masas","panes","carnes","fruver","fritos","barra","bebidas","empaques","aseo","despensa","salsas","especias","otros"]
 };
 var ROL = { cocina:"Cocina", caja:"Caja y barra", limpieza:"Limpieza", todo:"Cocina, caja y barra" };
 
@@ -241,6 +253,7 @@ function gruposDe(c){
   var e = EXT[c.id] || [];
   if (e.length) g.push({ s: g.length>1 || g[0].s ? "Agregados" : "", p: e.map(function(n){ return [n,"und"]; }), extra:true });
   if (g.length>1 && !g[g.length-1].s) g[g.length-1].s = "Agregados";
+  if (c.id === "otros") g.forEach(function(x){ x.s = ""; });
   return g;
 }
 function idP(c, n){ return c.id + ":" + slug(n); }
@@ -373,7 +386,7 @@ function filaP(c, p, extra){
 }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function cuerpoPaso(){
-  var c = catDe(pasos()[S.paso]), s = "", b = norm(S.busca.trim());
+  var s = "", b = norm(S.busca.trim());
   if (b){
     var pal = b.split(/\s+/), hay = 0;
     /* primero por nombre del producto; si no sale nada, por nombre de la categoría */
@@ -393,38 +406,48 @@ function cuerpoPaso(){
     s += '<button class="sec" style="margin-top:14px" data-a="agregaB">' + IC.mas + '<span>Agregar «' + esc(n) + '» al pedido</span></button>';
     return s;
   }
-  gruposDe(c).forEach(function(g){
-    if (g.s) s += '<div class="sub">' + esc(g.s) + '</div>'; else s += '<div style="height:14px"></div>';
-    s += '<div class="caja">' + g.p.map(function(p){ return filaP(c, p, g.extra); }).join("") + '</div>';
+  pasos().forEach(function(cid){
+    var cc = catDe(cid), gs = gruposDe(cc).filter(function(g){ return g.p.length; });
+    if (!gs.length) return;
+    s += '<h2 class="cat" id="c-' + cid + '">' + esc(cc.t) + '</h2>';
+    gs.forEach(function(g){
+      if (g.s) s += '<div class="sub">' + esc(g.s) + '</div>';
+      s += '<div class="caja">' + g.p.map(function(p){ return filaP(cc, p, g.extra); }).join("") + '</div>';
+    });
   });
-  return s + '<form class="otro" data-a="otro"><input type="text" placeholder="¿Falta otra cosa? Escríbela" maxlength="40" autocomplete="off"><button type="submit">Agregar</button></form>';
+  return s + '<h2 class="cat">¿Falta otra cosa?</h2><form class="otro" data-a="otro"><input type="text" placeholder="Escríbela aquí" maxlength="40" autocomplete="off"><button type="submit">Agregar</button></form>';
 }
 function pintaLista(){
   var l = document.getElementById("lista"); if (l) l.innerHTML = cuerpoPaso();
   var x = document.querySelector('[data-a="limpia"]'); if (x) x.hidden = !S.busca;
+  var sa = document.getElementById("saltos"); if (sa) sa.hidden = !!S.busca;
 }
 function agregaOtro(n){
   n = n.trim().replace(/\s+/g, " ").slice(0, 40); if (!n) return;
   n = n.charAt(0).toUpperCase() + n.slice(1);
-  var c = catDe(pasos()[S.paso]), id = idP(c, n), ya = false;
+  var c = catDe("otros"), id = idP(c, n), ya = false;
   gruposDe(c).forEach(function(g){ g.p.forEach(function(p){ if (idP(c, p[0]) === id) ya = true; }); });
   if (!ya){ (EXT[c.id] = EXT[c.id] || []).push(n); guarda(K.ext, EXT); }
   S.sel[id] = S.sel[id] || { q:"", a:false }; guardaBor();
   aviso(n + " agregado y marcado");
 }
+function pieTxt(){
+  var n = cuantos();
+  return n ? IC.enviar + '<span>Enviar por WhatsApp</span><em>' + n + '</em>' : 'Marca lo que hace falta';
+}
 function vPaso(){
-  var ps = pasos(), c = catDe(ps[S.paso]), n = cuantos();
-  var s = '<div class="cab"><div class="fila"><button class="salir" data-a="inicio" aria-label="Salir">' + IC.x + '</button><div><div class="paso">PASO ' + (S.paso+1) + " DE " + ps.length + " · " + ROL[S.rol].toUpperCase() + '</div><h1>' + esc(c.t) + '</h1></div>' +
-    '<button class="saltar" data-a="resumen">Terminar</button></div><div class="barra"><i style="width:' + ((S.paso+1)/ps.length*100) + '%"></i></div>' +
-    '<div class="busca">' + IC.lupa + '<input type="search" id="busca" placeholder="Buscar: queso, arepa, vasos…" autocomplete="off" autocorrect="off" enterkeyhint="search" value="' + esc(S.busca) + '"><button data-a="limpia" aria-label="Borrar búsqueda"' + (S.busca ? "" : " hidden") + '>' + IC.x + '</button></div></div><div class="entra" id="lista">' + cuerpoPaso() + '</div>';
-  s += '<div class="pie"><div class="in">' + (S.paso>0 ? '<button class="bot seg" data-a="atras" aria-label="Atrás">' + IC.izq + '</button>' : "") +
-    '<button class="bot pri" data-a="sigue">' + (S.paso === ps.length-1 ? "Ver el pedido" : "Siguiente") + (n ? " · " + n : "") + IC.der + '</button></div></div>';
+  var ps = pasos().filter(function(id){ return id !== "otros"; }), n = cuantos();
+  var s = '<div class="cab"><div class="fila"><button class="salir" data-a="inicio" aria-label="Salir">' + IC.izq + '</button><div><div class="paso">TOCA LO QUE HACE FALTA</div><h1>' + esc(ROL[S.rol]) + '</h1></div></div>' +
+    '<div class="busca">' + IC.lupa + '<input type="search" id="busca" placeholder="Buscar: queso, arepa, vasos…" autocomplete="off" autocorrect="off" enterkeyhint="search" value="' + esc(S.busca) + '"><button data-a="limpia" aria-label="Borrar búsqueda"' + (S.busca ? "" : " hidden") + '>' + IC.x + '</button></div>';
+  if (ps.length > 1) s += '<div class="saltos" id="saltos"' + (S.busca ? " hidden" : "") + '>' + ps.map(function(id){ return '<button data-a="salta" data-c="' + id + '">' + esc(catDe(id).c || catDe(id).t) + '</button>'; }).join("") + '</div>';
+  s += '</div><div class="entra" id="lista">' + cuerpoPaso() + '</div>';
+  s += '<div class="pie"><div class="in"><button class="bot seg" data-a="resumen" id="rev"' + (n ? "" : " hidden") + '>Revisar</button><button class="bot wa" data-a="waYa" id="env"' + (n ? "" : " disabled") + '>' + pieTxt() + '</button></div></div>';
   return s;
 }
 
 function vResumen(){
   var items = armarItems();
-  var s = '<div class="cab"><div class="fila"><button class="salir" data-a="volverPaso" aria-label="Atrás">' + IC.izq + '</button><div><div class="paso">ÚLTIMO PASO · ' + ROL[S.rol].toUpperCase() + '</div><h1>Revisa y envía</h1></div></div></div><div class="res entra">';
+  var s = '<div class="cab"><div class="fila"><button class="salir" data-a="volverPaso" aria-label="Atrás">' + IC.izq + '</button><div><div class="paso">REVISA EL PEDIDO · ' + ROL[S.rol].toUpperCase() + '</div><h1>Revisa y envía</h1></div></div></div><div class="res entra">';
   if (!items.length){
     s += '<div class="vacio"><b>No has marcado nada</b>Vuelve y toca lo que hace falta.</div></div><div class="pie"><div class="in"><button class="bot pri" data-a="volverPaso">' + IC.izq + 'Volver a marcar</button></div></div>';
     return s;
@@ -483,16 +506,15 @@ function ponCant(f, q){
   f.querySelector("input").value = S.sel[id].q; guardaBor();
 }
 function refrescaPie(){
-  var b = document.querySelector('.pie [data-a="sigue"]'); if (!b) return;
-  var n = cuantos(), ult = S.paso === pasos().length-1;
-  b.innerHTML = (ult ? "Ver el pedido" : "Siguiente") + (n ? " · " + n : "") + IC.der;
+  var b = document.getElementById("env"); if (!b) return;
+  var n = cuantos(); b.innerHTML = pieTxt(); b.disabled = !n; document.getElementById("rev").hidden = !n;
 }
 
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-a]"); if (!b || b.tagName === "FORM" || b.tagName === "INPUT" || b.tagName === "SELECT") return;
   var a = b.dataset.a, f, id, p;
   if (a === "rol"){ S.rol = b.dataset.r; S.paso = 0; S.sel = {}; S.nota = ""; S.urg = false; ir("paso"); }
-  else if (a === "seguir"){ S.rol = ORDEN[bor.rol] ? bor.rol : "todo"; S.paso = Math.min(bor.paso||0, pasos().length-1); S.sel = bor.sel||{}; S.nota = bor.nota||""; S.urg = !!bor.urg; ir("paso"); }
+  else if (a === "seguir"){ S.rol = ORDEN[bor.rol] ? bor.rol : "todo"; S.paso = 0; S.sel = bor.sel||{}; S.nota = bor.nota||""; S.urg = !!bor.urg; ir("paso"); }
   else if (a === "inicio"){ bor = lee(K.bor, null); ir("inicio"); }
   else if (a === "historial"){ ir("historial"); bajar().then(function(){ if (S.vista==="historial") pinta(); }); }
   else if (a === "marca"){
@@ -506,8 +528,7 @@ document.addEventListener("click", function(e){
   else if (a === "mas"){ f = filaDe(b); ponCant(f, (parseFloat(S.sel[f.dataset.id].q) || 0) + 1); }
   else if (a === "menos"){ f = filaDe(b); ponCant(f, (parseFloat(S.sel[f.dataset.id].q) || 0) - 1); }
   else if (a === "acabo"){ f = filaDe(b); S.sel[f.dataset.id].a = !S.sel[f.dataset.id].a; b.classList.toggle("on", S.sel[f.dataset.id].a); guardaBor(); }
-  else if (a === "sigue"){ if (S.paso < pasos().length-1){ S.paso++; guardaBor(); ir("paso"); } else ir("resumen"); }
-  else if (a === "atras"){ S.paso = Math.max(0, S.paso-1); guardaBor(); ir("paso"); }
+  else if (a === "salta"){ var hc = document.getElementById("c-" + b.dataset.c); if (hc) hc.scrollIntoView({ behavior:"smooth", block:"start" }); }
   else if (a === "resumen"){ ir("resumen"); }
   else if (a === "volverPaso"){ ir("paso"); }
   else if (a === "quita"){
@@ -515,9 +536,9 @@ document.addEventListener("click", function(e){
     guardaBor(); pinta();
   }
   else if (a === "urg"){ S.urg = !S.urg; b.classList.toggle("on", S.urg); guardaBor(); }
-  else if (a === "wa" || a === "copia"){
+  else if (a === "wa" || a === "copia" || a === "waYa"){
     p = cerrarPedido(); if (!p) return;
-    var t = mensaje(p); copiar(t); if (a === "wa") abrirWA(t);
+    var t = mensaje(p); copiar(t); if (a !== "copia") abrirWA(t);
     ir("listo");
   }
   else if (a === "waOtra"){ abrirWA(mensaje(S.ultimo)); }
