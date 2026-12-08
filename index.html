@@ -184,8 +184,11 @@ var CAT = [
  {id:"bebidas", t:"Bebidas", g:[{s:"", p:[["Agua","und"],["Coca-Cola","und"],["Gaseosas","und"],["Jugo de naranja","und"]]}]},
  {id:"empaques", t:"Desechables y empaques", g:[{s:"", p:[
    ["Vasos para café caliente","paq"],["Vasos 7 oz","rollo"],["Tapas para vaso","paq"],["Pitillos","paq"],["Servilletas","paq"],["Portacomida de hamburguesa","paq"],["Bolsas de papel para domicilio","paq"],["Cubiertos desechables","paq"],["Papel film o aluminio","rollo"],["Guantes","caja"]]}]},
- {id:"aseo", t:"Aseo y limpieza", g:[{s:"", p:[
-   ["Jabón lavaloza","und"],["Jabón de manos","und"],["Desinfectante","und"],["Limpiador multiusos","und"],["Esponjas","und"],["Toallas de cocina","rollo"],["Papel higiénico","rollo"],["Bolsas de basura","rollo"]]}]},
+ {id:"aseo", t:"Limpieza y aseo", g:[
+   {s:"Jabones", p:[["Jabón líquido","und"],["Jabón lavaloza","und"],["Jabón de manos","und"]]},
+   {s:"Pisos y desinfección", p:[["Desinfectante limpiador de pisos","und"],["Cloro","und"],["Limpiador multiusos","und"],["Trapero","und"]]},
+   {s:"Trapos y esponjas", p:[["Trapos","und"],["Líquido para los trapos","und"],["Esponjillas","und"],["Esponjas","und"],["Toallas de cocina","rollo"]]},
+   {s:"Papel y bolsas", p:[["Papel higiénico","rollo"],["Bolsas de basura","rollo"]]}]},
  {id:"despensa", t:"Despensa", g:[
    {s:"Aceites", p:[["Aceite vegetal","L"],["Aceite de oliva","L"],["Aceite de trufa","und"]]},
    {s:"Azúcar, sal y granos", p:[["Azúcar blanca","kg"],["Azúcar glass","kg"],["Sal","kg"],["Miel de abejas","und"],["Avena en hojuelas","kg"],["Granola","kg"]]}]},
@@ -349,7 +352,7 @@ function vInicio(){
   }
   s += '<div class="preg">¿Quién hace el pedido?</div>';
   s += '<button class="rol" data-a="rol" data-r="cocina"><span class="n">1</span><span><b>Cocina</b><span>Quesos, masas, panes, carnes…</span></span>' + IC.der + '</button>';
-  s += '<button class="rol" data-a="rol" data-r="caja"><span class="n">2</span><span><b>Caja y barra</b><span>Café, bebidas, vasos, aseo…</span></span>' + IC.der + '</button>';
+  s += '<button class="rol" data-a="rol" data-r="caja"><span class="n">2</span><span><b>Caja y barra</b><span>Café, bebidas, vasos, limpieza…</span></span>' + IC.der + '</button>';
   s += '<div class="preg">Lo que ya se pidió</div><button class="sec" data-a="historial">' + IC.reloj + '<span>Historial <em>· ' + (hoy ? hoy + (hoy===1?" pedido hoy":" pedidos hoy") : "nada hoy todavía") + '</em></span>' + IC.der + '</button></div>';
   return s;
 }
